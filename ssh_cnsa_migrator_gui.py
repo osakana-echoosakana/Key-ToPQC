@@ -646,9 +646,9 @@ def run_remote_linux_migration(
 
         use_sudo = (username != "root") and (not dry_run)
         if use_sudo:
-            cmd = f"sudo -S -p '' python3 {remote_script} {' '.join(flags)}"
+            cmd = f"sudo -S -p '' python3 -I {remote_script} {' '.join(flags)}"
         else:
-            cmd = f"python3 {remote_script} {' '.join(flags)}"
+            cmd = f"python3 -I {remote_script} {' '.join(flags)}"
 
         stdin, stdout, stderr = client.exec_command(cmd)
         if use_sudo:
